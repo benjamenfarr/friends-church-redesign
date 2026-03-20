@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Friends Church — Tustin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,600&family=Syne:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    /* ── RESET & BASE ─────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    :root {
+      --cream:      #F7F1E8;
+      --cream-dark: #EDE5D6;
+      --terra:      #C4522A;
+      --terra-deep: #9E3D18;
+      --espresso:   #1E0F06;
+      --warm-brown: #5C2E12;
+      --gold:       #D4903A;
+      --gold-pale:  #F0C882;
+      --sage:       #6B7B5E;
+      --white:      #FDFAF5;
+      --text:       #1E0F06;
+      --text-muted: #6B4F3A;
+
+      --ff-display: 'Fraunces', Georgia, serif;
+      --ff-ui:      'Syne', sans-serif;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out:   cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: var(--ff-ui);
+      font-size: 1rem;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── GRAIN TEXTURE OVERLAY ────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 256px;
+    }
+
+    /* ── SCROLL REVEAL ────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.45s; }
+    .reveal-delay-5 { transition-delay: 0.6s; }
+
+    /* ── NAV ──────────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 2.5rem;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s var(--ease-in-out), box-shadow 0.4s var(--ease-in-out);
+    }
+    .nav.scrolled {
+      background: rgba(30, 15, 6, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(196, 82, 42, 0.2);
+    }
+
+    .nav-logo {
+      font-family: var(--ff-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-logo span {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--terra);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--ff-ui);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(253, 250, 245, 0.75);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-pale); }
+
+    .nav-cta {
+      background: var(--terra);
+      color: var(--white) !important;
+      padding: 0.55rem 1.4rem !important;
+      border-radius: 2px;
+      opacity: 1 !important;
+      transition: background 0.2s, transform 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--terra-deep) !important; transform: translateY(-1px); }
+
+    .nav-campus {
+      font-family: var(--ff-ui);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      border: 1px solid rgba(212, 144, 58, 0.35);
+      padding: 0.3rem 0.75rem;
+      border-radius: 2px;
+    }
+
+    /* ── HERO ─────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 0 5rem;
+      overflow: hidden;
+      background: var(--espresso);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 100% at 60% 40%, #4A1F0A 0%, #1E0F06 60%, #0D0604 100%);
+    }
+
+    /* Warm light effect */
+    .hero-light {
+      position: absolute;
+      top: -10%;
+      right: -5%;
+      width: 70%;
+      height: 80%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(196, 82, 42, 0.22) 0%, rgba(212, 144, 58, 0.08) 40%, transparent 70%);
+      filter: blur(60px);
+      animation: lightPulse 6s ease-in-out infinite;
+    }
+    .hero-light-2 {
+      position: absolute;
+      bottom: 10%;
+      left: 5%;
+      width: 45%;
+      height: 60%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(212, 144, 58, 0.12) 0%, transparent 65%);
+      filter: blur(80px);
+      animation: lightPulse 8s 2s ease-in-out infinite;
+    }
+
+    @keyframes lightPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.05); }
+    }
+
+    /* Geometric accent */
+    .hero-circle {
+      position: absolute;
+      top: 12%;
+      right: 8%;
+      width: 340px;
+      height: 340px;
+      border: 1px solid rgba(212, 144, 58, 0.15);
+      border-radius: 50%;
+      animation: rotateSlow 30s linear infinite;
+    }
+    .hero-circle::before {
+      content: '';
+      position: absolute;
+      top: 20px; left: 20px; right: 20px; bottom: 20px;
+      border: 1px solid rgba(196, 82, 42, 0.1);
+      border-radius: 50%;
+    }
+    @keyframes rotateSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Cross motif */
+    .hero-cross {
+      position: absolute;
+      top: 18%;
+      right: calc(8% + 140px);
+      width: 2px;
+      height: 60px;
+      background: rgba(212, 144, 58, 0.3);
+      transform: translateX(-50%);
+    }
+    .hero-cross::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 36px; height: 2px;
+      background: rgba(212, 144, 58, 0.3);
+      transform: translate(-50%, -50%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 2.5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--ff-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.3s var(--ease-out-expo) forwards;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.6;
+    }
+
+    .hero-headline {
+      font-family: var(--ff-display);
+      font-size: clamp(4rem, 10vw, 9.5rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.2em;
+      opacity: 0;
+      animation: fadeUp 1s 0.5s var(--ease-out-expo) forwards;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--gold-pale);
+      font-weight: 300;
+    }
+
+    .hero-sub {
+      font-family: var(--ff-display);
+      font-size: clamp(3.5rem, 8.5vw, 8rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--terra);
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 1s 0.65s var(--ease-out-expo) forwards;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: flex-start;
+      gap: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.85s var(--ease-out-expo) forwards;
+    }
+
+    .hero-service {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .hero-service-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(253, 250, 245, 0.45);
+      font-weight: 600;
+    }
+    .hero-service-time {
+      font-family: var(--ff-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .hero-service-detail {
+      font-size: 0.8rem;
+      color: rgba(253, 250, 245, 0.55);
+    }
+
+    .hero-divider {
+      width: 1px;
+      height: 60px;
+      background: rgba(253, 250, 245, 0.15);
+      align-self: center;
+    }
+
+    .hero-location {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .hero-location-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(253, 250, 245, 0.45);
+      font-weight: 600;
+    }
+    .hero-location-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .hero-location-address {
+      font-size: 0.8rem;
+      color: rgba(253, 250, 245, 0.55);
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 1s var(--ease-out-expo) forwards;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--terra);
+      color: var(--white);
+      font-family: var(--ff-ui);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 2rem;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: var(--terra-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(196, 82, 42, 0.4);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: transparent;
+      color: var(--white);
+      font-family: var(--ff-ui);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 2rem;
+      border-radius: 2px;
+      border: 1px solid rgba(253, 250, 245, 0.25);
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      border-color: rgba(253, 250, 245, 0.5);
+      background: rgba(253, 250, 245, 0.05);
+      transform: translateY(-2px);
+    }
+
+    .btn-arrow {
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+    .btn-primary:hover .btn-arrow,
+    .btn-secondary:hover .btn-arrow { transform: translateX(4px); }
+
+    /* Scroll indicator */
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeIn 1s 1.5s ease forwards;
+    }
+    .hero-scroll span {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(253, 250, 245, 0.35);
+      writing-mode: vertical-rl;
+      font-weight: 600;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, rgba(253,250,245,0.35), transparent);
+      animation: scrollDrop 2s 2s ease-in-out infinite;
+    }
+    @keyframes scrollDrop {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ── NEXT SERVICE STRIP ───────────────────────────── */
+    .service-strip {
+      background: var(--terra);
+      padding: 0;
+      overflow: hidden;
+    }
+    .service-strip-inner {
+      display: flex;
+      align-items: stretch;
+      max-width: 100%;
+    }
+    .strip-item {
+      flex: 1;
+      padding: 1.5rem 2.5rem;
+      border-right: 1px solid rgba(253, 250, 245, 0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .strip-item:last-child { border-right: none; }
+    .strip-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(253, 250, 245, 0.6);
+    }
+    .strip-value {
+      font-family: var(--ff-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .strip-sub {
+      font-size: 0.75rem;
+      color: rgba(253, 250, 245, 0.7);
+    }
+
+    /* ── SECTION UTILITY ──────────────────────────────── */
+    section { position: relative; }
+    .section-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2.5rem;
+    }
+
+    /* ── PILLARS: FIND YOUR ───────────────────────────── */
+    .pillars {
+      background: var(--cream);
+      padding: 7rem 0;
+    }
+
+    .pillars-header {
+      margin-bottom: 4.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: end;
+    }
+
+    .section-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--terra);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1.5px;
+      background: var(--terra);
+    }
+
+    .pillars-title {
+      font-family: var(--ff-display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--espresso);
+    }
+    .pillars-title em {
+      font-style: italic;
+      color: var(--terra);
+    }
+
+    .pillars-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 380px;
+      align-self: end;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid rgba(92, 46, 18, 0.12);
+    }
+
+    .pillar-card {
+      padding: 3rem 2.5rem;
+      border-right: 1px solid rgba(92, 46, 18, 0.12);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s var(--ease-in-out);
+      cursor: pointer;
+    }
+    .pillar-card:last-child { border-right: none; }
+
+    .pillar-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--terra);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s var(--ease-out-expo);
+    }
+    .pillar-card:hover::before { transform: scaleX(1); }
+    .pillar-card:hover { background: rgba(196, 82, 42, 0.04); }
+
+    .pillar-number {
+      font-family: var(--ff-display);
+      font-size: 5rem;
+      font-weight: 300;
+      color: rgba(196, 82, 42, 0.1);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      transition: color 0.4s;
+    }
+    .pillar-card:hover .pillar-number { color: rgba(196, 82, 42, 0.2); }
+
+    .pillar-eyebrow {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 0.6rem;
+    }
+    .pillar-title {
+      font-family: var(--ff-display);
+      font-size: 2rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--espresso);
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+    .pillar-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .pillar-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terra);
+      text-decoration: none;
+      transition: gap 0.2s;
+    }
+    .pillar-link:hover { gap: 0.8rem; }
+    .pillar-link-arrow { transition: transform 0.2s; }
+    .pillar-link:hover .pillar-link-arrow { transform: translateX(4px); }
+
+    /* ── EVENTS ───────────────────────────────────────── */
+    .events {
+      background: var(--espresso);
+      padding: 7rem 0;
+      overflow: hidden;
+    }
+
+    .events-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 4rem;
+    }
+
+    .events-title {
+      font-family: var(--ff-display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 300;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .events-title em {
+      font-style: italic;
+      color: var(--gold-pale);
+    }
+
+    .events-link {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid rgba(212, 144, 58, 0.3);
+      padding-bottom: 0.2rem;
+      transition: border-color 0.2s, gap 0.2s;
+    }
+    .events-link:hover { border-color: var(--gold); gap: 0.8rem; }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 1.5px;
+      background: rgba(253, 250, 245, 0.06);
+    }
+
+    .event-card {
+      background: rgba(30, 15, 6, 0.8);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+      display: flex;
+      flex-direction: column;
+      min-height: 300px;
+    }
+    .event-card.featured { min-height: 380px; grid-row: span 2; }
+    .event-card:hover { background: rgba(92, 46, 18, 0.6); }
+
+    .event-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--terra), var(--gold));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .event-card:hover::before { opacity: 1; }
+
+    .event-date {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: auto;
+    }
+    .event-month {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .event-day {
+      font-family: var(--ff-display);
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: rgba(253, 250, 245, 0.15);
+      line-height: 1;
+    }
+    .event-card.featured .event-day { font-size: 5rem; }
+
+    .event-content { margin-top: 2rem; }
+    .event-tag {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--terra);
+      border: 1px solid rgba(196, 82, 42, 0.35);
+      padding: 0.2rem 0.6rem;
+      border-radius: 1px;
+      margin-bottom: 0.75rem;
+    }
+    .event-title {
+      font-family: var(--ff-display);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+    .event-card.featured .event-title { font-size: 2.25rem; }
+    .event-details {
+      font-size: 0.8rem;
+      color: rgba(253, 250, 245, 0.5);
+      line-height: 1.7;
+    }
+
+    .event-cta {
+      margin-top: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-pale);
+      text-decoration: none;
+      transition: gap 0.2s;
+    }
+    .event-cta:hover { gap: 0.8rem; }
+
+    /* ── RELIEF BANNER ────────────────────────────────── */
+    .relief {
+      background: var(--gold);
+      padding: 1.5rem 2.5rem;
+    }
+    .relief-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .relief-content {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .relief-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--espresso);
+      animation: pulse 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.8); }
+    }
+    .relief-text {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--espresso);
+    }
+    .relief-text strong { font-weight: 800; }
+    .relief-link {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--espresso);
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--espresso);
+      padding-bottom: 0.1rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ── CONNECT ACTIONS ──────────────────────────────── */
+    .connect {
+      background: var(--cream-dark);
+      padding: 7rem 0;
+    }
+
+    .connect-header {
+      text-align: center;
+      margin-bottom: 4.5rem;
+    }
+    .connect-title {
+      font-family: var(--ff-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+      color: var(--espresso);
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .connect-title em {
+      font-style: italic;
+      color: var(--terra);
+    }
+
+    .connect-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5px;
+      background: rgba(92, 46, 18, 0.12);
+    }
+
+    .connect-card {
+      background: var(--cream-dark);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s var(--ease-in-out);
+      text-decoration: none;
+      color: inherit;
+    }
+    .connect-card:hover { background: var(--cream); }
+
+    .connect-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 2px;
+      background: rgba(196, 82, 42, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+      flex-shrink: 0;
+    }
+    .connect-card:hover .connect-icon { background: var(--terra); }
+    .connect-icon svg { transition: stroke 0.3s; }
+    .connect-card:hover .connect-icon svg { stroke: var(--white); }
+
+    .connect-card-title {
+      font-family: var(--ff-display);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--espresso);
+      letter-spacing: -0.01em;
+    }
+    .connect-card-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+    .connect-card-link {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--terra);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: gap 0.2s;
+    }
+    .connect-card:hover .connect-card-link { gap: 0.7rem; }
+
+    /* ── ABOUT STRIP ──────────────────────────────────── */
+    .about-strip {
+      background: var(--espresso);
+      padding: 7rem 0;
+      overflow: hidden;
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .about-left { position: relative; }
+    .about-title {
+      font-family: var(--ff-display);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 2rem;
+    }
+    .about-title em {
+      font-style: italic;
+      color: var(--gold-pale);
+    }
+    .about-title strong {
+      font-weight: 700;
+      display: block;
+      font-style: normal;
+      font-family: var(--ff-ui);
+      font-size: 0.18em;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8em;
+    }
+
+    .about-body {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: rgba(253, 250, 245, 0.65);
+      margin-bottom: 2.5rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    .stat-item {}
+    .stat-number {
+      font-family: var(--ff-display);
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .stat-number span { color: var(--terra); }
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(253, 250, 245, 0.4);
+      margin-top: 0.3rem;
+    }
+
+    .about-right {
+      position: relative;
+      padding: 3rem;
+    }
+    .about-quote-block {
+      border-left: 2px solid var(--terra);
+      padding: 2rem 2.5rem;
+      background: rgba(253, 250, 245, 0.03);
+      position: relative;
+    }
+    .about-quote-block::before {
+      content: '\201C';
+      font-family: var(--ff-display);
+      font-size: 6rem;
+      color: rgba(196, 82, 42, 0.2);
+      position: absolute;
+      top: -1.5rem;
+      left: 1.5rem;
+      line-height: 1;
+    }
+    .about-quote {
+      font-family: var(--ff-display);
+      font-size: 1.5rem;
+      font-style: italic;
+      font-weight: 300;
+      color: rgba(253, 250, 245, 0.85);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+    .about-quote-attr {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Kids ministry callout */
+    .kids-callout {
+      margin-top: 3rem;
+      padding: 2rem;
+      background: rgba(196, 82, 42, 0.1);
+      border: 1px solid rgba(196, 82, 42, 0.2);
+      border-radius: 2px;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+    .kids-icon {
+      font-family: var(--ff-display);
+      font-size: 2rem;
+      color: var(--terra);
+      flex-shrink: 0;
+    }
+    .kids-title {
+      font-family: var(--ff-display);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+    .kids-desc {
+      font-size: 0.82rem;
+      color: rgba(253, 250, 245, 0.55);
+      line-height: 1.6;
+    }
+
+    /* ── PRAYER CALLOUT ───────────────────────────────── */
+    .prayer {
+      background: var(--terra);
+      padding: 5rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .prayer::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(253,250,245,0.08) 0%, transparent 70%);
+    }
+    .prayer-inner { position: relative; z-index: 1; }
+    .prayer-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(253, 250, 245, 0.6);
+      margin-bottom: 1rem;
+    }
+    .prayer-title {
+      font-family: var(--ff-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+    }
+    .prayer-title em {
+      font-style: italic;
+      font-weight: 300;
+    }
+    .prayer-body {
+      font-size: 1rem;
+      color: rgba(253, 250, 245, 0.75);
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.75;
+    }
+
+    /* ── FOOTER ───────────────────────────────────────── */
+    footer {
+      background: #120907;
+      padding: 5rem 0 3rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 4rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid rgba(253, 250, 245, 0.08);
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand {}
+    .footer-logo {
+      font-family: var(--ff-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .footer-logo span {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--terra);
+    }
+    .footer-tagline {
+      font-size: 0.9rem;
+      color: rgba(253, 250, 245, 0.45);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+      max-width: 280px;
+    }
+
+    .footer-service-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .footer-service-time {
+      font-family: var(--ff-display);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--white);
+    }
+    .footer-service-detail {
+      font-size: 0.78rem;
+      color: rgba(253, 250, 245, 0.4);
+    }
+
+    .footer-col-title {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .footer-links a {
+      font-size: 0.88rem;
+      color: rgba(253, 250, 245, 0.5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: rgba(253, 250, 245, 0.85); }
+
+    .footer-campuses {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .footer-campuses li {
+      font-size: 0.85rem;
+      color: rgba(253, 250, 245, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .footer-campuses li::before {
+      content: '';
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--terra);
+      opacity: 0.5;
+      flex-shrink: 0;
+    }
+    .campus-active {
+      color: var(--gold-pale) !important;
+    }
+    .campus-active::before {
+      background: var(--gold) !important;
+      opacity: 1 !important;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(253, 250, 245, 0.25);
+    }
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+    }
+    .footer-social a {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(253, 250, 245, 0.1);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(253, 250, 245, 0.4);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .footer-social a:hover {
+      border-color: var(--terra);
+      color: var(--white);
+      background: rgba(196, 82, 42, 0.15);
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .events-grid { grid-template-columns: 1fr 1fr; }
+      .event-card.featured { grid-column: span 2; grid-row: span 1; }
+      .connect-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 3rem; }
+      .about-inner { gap: 3rem; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .pillars-header { grid-template-columns: 1fr; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .pillar-card { border-right: none; border-bottom: 1px solid rgba(92, 46, 18, 0.12); }
+      .events-grid { grid-template-columns: 1fr; }
+      .event-card.featured { grid-column: span 1; }
+      .connect-grid { grid-template-columns: 1fr; }
+      .about-inner { grid-template-columns: 1fr; }
+      .about-right { padding: 0; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+      .hero-meta { flex-direction: column; gap: 1.5rem; }
+      .hero-divider { display: none; }
+      .service-strip-inner { flex-direction: column; }
+      .strip-item { border-right: none; border-bottom: 1px solid rgba(253, 250, 245, 0.15); }
+      .strip-item:last-child { border-bottom: none; }
+      .events-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      .relief-inner { flex-direction: column; gap: 1rem; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ─────────────────────────────── -->
+  <nav class="nav" id="nav">
+    <a href="#" class="nav-logo"><span></span> Friends Church</a>
+    <ul class="nav-links">
+      <li><span class="nav-campus">Tustin</span></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#connect">Connect</a></li>
+      <li><a href="#prayer" class="nav-cta">Need Prayer</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ───────────────────────────────────── -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-light"></div>
+    <div class="hero-light-2"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-cross"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">Tustin Campus — Est. &amp; Gathering Now</div>
+      <h1 class="hero-headline">Let's Be</h1>
+      <div class="hero-sub">Friends.</div>
+
+      <div class="hero-meta">
+        <div class="hero-service">
+          <div class="hero-service-label">Sunday Service</div>
+          <div class="hero-service-time">10:00 AM</div>
+          <div class="hero-service-detail">~70 minutes · Bible teaching + live music</div>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-location">
+          <div class="hero-location-label">Location</div>
+          <div class="hero-location-name">Columbus Tustin Middle School</div>
+          <div class="hero-location-address">17952 Beneta Way, Tustin, CA 92780</div>
+        </div>
+      </div>
+
+      <div class="hero-buttons">
+        <a href="#connect" class="btn-primary">Plan Your Visit <span class="btn-arrow">→</span></a>
+        <a href="#events" class="btn-secondary">Upcoming Events <span class="btn-arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ── SERVICE INFO STRIP ─────────────────────── -->
+  <div class="service-strip">
+    <div class="service-strip-inner">
+      <div class="strip-item">
+        <div class="strip-label">Service Time</div>
+        <div class="strip-value">Sunday · 10 AM</div>
+        <div class="strip-sub">Arrive 10 min early</div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-label">Duration</div>
+        <div class="strip-value">~70 minutes</div>
+        <div class="strip-sub">Teaching + live worship</div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-label">Kids Ministry</div>
+        <div class="strip-value">Birth–5th Grade</div>
+        <div class="strip-sub">Safe · Engaging · Free</div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-label">Location</div>
+        <div class="strip-value">Tustin Middle School</div>
+        <div class="strip-sub">17952 Beneta Way</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── UPCOMING EVENTS ────────────────────────── -->
+  <section class="events" id="events">
+    <div class="section-inner">
+      <div class="events-header reveal">
+        <div>
+          <div class="section-label" style="color: var(--gold);">
+            <span style="background:var(--gold)"></span>
+            What's Coming
+          </div>
+          <h2 class="events-title">Upcoming <em>Events</em></h2>
+        </div>
+        <a href="#" class="events-link">See All Events →</a>
+      </div>
+
+      <div class="events-grid">
+
+        <!-- Easter — featured -->
+        <div class="event-card featured reveal reveal-delay-1">
+          <div class="event-date">
+            <span class="event-month">April</span>
+            <span class="event-day">05</span>
+          </div>
+          <div class="event-content">
+            <span class="event-tag">Easter Sunday</span>
+            <h3 class="event-title">Easter with Friends</h3>
+            <div class="event-details">
+              Sunday, April 5 · 10:00 AM<br>
+              Columbus Tustin Middle School<br>
+              Join us as we celebrate the resurrection.
+            </div>
+            <a href="#" class="event-cta">Get Directions →</a>
+          </div>
+        </div>
+
+        <!-- Good Friday -->
+        <div class="event-card reveal reveal-delay-2">
+          <div class="event-date">
+            <span class="event-month">April</span>
+            <span class="event-day">03</span>
+          </div>
+          <div class="event-content">
+            <span class="event-tag">Good Friday</span>
+            <h3 class="event-title">Good Friday Service</h3>
+            <div class="event-details">
+              Friday, April 3 · 5:45 PM<br>
+              Peppertree Park
+            </div>
+            <a href="#" class="event-cta">Learn More →</a>
+          </div>
+        </div>
+
+        <!-- Egg Hunt -->
+        <div class="event-card reveal reveal-delay-3">
+          <div class="event-date">
+            <span class="event-month">April</span>
+            <span class="event-day">04</span>
+          </div>
+          <div class="event-content">
+            <span class="event-tag">Community</span>
+            <h3 class="event-title">Tustin City Egg Hunt</h3>
+            <div class="event-details">
+              Saturday, April 4<br>
+              Tustin Sports Park
+            </div>
+            <a href="#" class="event-cta">Learn More →</a>
+          </div>
+        </div>
+
+        <!-- 24 Hours Prayer -->
+        <div class="event-card reveal reveal-delay-4">
+          <div class="event-date">
+            <span class="event-month">Mar–Apr</span>
+            <span class="event-day">28</span>
+          </div>
+          <div class="event-content">
+            <span class="event-tag">Prayer</span>
+            <h3 class="event-title">24 Hours of Prayer</h3>
+            <div class="event-details">
+              March 28–29 · 10 AM to 10 AM<br>
+              Round-the-clock community prayer
+            </div>
+            <a href="#" class="event-cta">Sign Up →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FLOOD RELIEF BANNER ────────────────────── -->
+  <div class="relief">
+    <div class="relief-inner">
+      <div class="relief-content">
+        <div class="relief-dot"></div>
+        <p class="relief-text"><strong>Active Relief Initiative</strong> — Responding to Texas &amp; New Mexico Flood Relief</p>
+      </div>
+      <a href="#" class="relief-link">Give Now →</a>
+    </div>
+  </div>
+
+  <!-- ── THREE PILLARS ──────────────────────────── -->
+  <section class="pillars" id="connect">
+    <div class="section-inner">
+
+      <div class="pillars-header">
+        <div class="reveal">
+          <div class="section-label">A Place to Belong</div>
+          <h2 class="pillars-title">Everyone has a<br><em>place here.</em></h2>
+        </div>
+        <p class="pillars-desc reveal reveal-delay-2">
+          Whether you're brand new or have been around for years, Friends Church is a place built for real people — to be known, to grow, and to give back.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+
+        <div class="pillar-card reveal reveal-delay-1">
+          <div class="pillar-number">01</div>
+          <div class="pillar-eyebrow">Community</div>
+          <h3 class="pillar-title">Find Your People</h3>
+          <p class="pillar-desc">Life is better together. Life Groups are small communities that meet weekly to do life, study Scripture, and support one another.</p>
+          <a href="#" class="pillar-link">Browse Groups <span class="pillar-link-arrow">→</span></a>
+        </div>
+
+        <div class="pillar-card reveal reveal-delay-2">
+          <div class="pillar-number">02</div>
+          <div class="pillar-eyebrow">Service</div>
+          <h3 class="pillar-title">Find Your Place</h3>
+          <p class="pillar-desc">Every person has gifts worth sharing. Find a team — Kids, Worship, Tech, Hospitality — and put yours to work for something bigger.</p>
+          <a href="#" class="pillar-link">Serve with Us <span class="pillar-link-arrow">→</span></a>
+        </div>
+
+        <div class="pillar-card reveal reveal-delay-3">
+          <div class="pillar-number">03</div>
+          <div class="pillar-eyebrow">Impact</div>
+          <h3 class="pillar-title">Find Your Purpose</h3>
+          <p class="pillar-desc">From local Tustin neighborhoods to global missions, your generosity and energy creates ripples you can't fully see — but they're real.</p>
+          <a href="#" class="pillar-link">See the Impact <span class="pillar-link-arrow">→</span></a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONNECT ACTIONS ────────────────────────── -->
+  <section class="connect" style="padding: 0 0 7rem;">
+    <div class="section-inner" style="padding-top: 0;">
+
+      <div class="connect-grid">
+
+        <a href="#" class="connect-card reveal reveal-delay-1">
+          <div class="connect-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--terra)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="connect-card-title">Get Connected</div>
+          <p class="connect-card-desc">New here? Let us know you're coming and we'll help you feel at home from day one.</p>
+          <span class="connect-card-link">Fill out the form →</span>
+        </a>
+
+        <a href="#" class="connect-card reveal reveal-delay-2">
+          <div class="connect-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--terra)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+              <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+            </svg>
+          </div>
+          <div class="connect-card-title">Browse Groups</div>
+          <p class="connect-card-desc">Find a Life Group that fits your stage of life, neighborhood, or schedule. Real connection starts here.</p>
+          <span class="connect-card-link">See all groups →</span>
+        </a>
+
+        <a href="#" class="connect-card reveal reveal-delay-3">
+          <div class="connect-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--terra)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 12 20 22 4 22 4 12"/>
+              <rect x="2" y="7" width="20" height="5"/>
+              <line x1="12" y1="22" x2="12" y2="7"/>
+              <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+              <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+            </svg>
+          </div>
+          <div class="connect-card-title">Give Online</div>
+          <p class="connect-card-desc">Your generosity funds Sunday services, relief efforts, and community programs in Tustin and beyond.</p>
+          <span class="connect-card-link">Give securely →</span>
+        </a>
+
+        <a href="#prayer" class="connect-card reveal reveal-delay-4">
+          <div class="connect-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--terra)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+              <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+              <line x1="6" y1="1" x2="6" y2="4"/>
+              <line x1="10" y1="1" x2="10" y2="4"/>
+              <line x1="14" y1="1" x2="14" y2="4"/>
+            </svg>
+          </div>
+          <div class="connect-card-title">Request Prayer</div>
+          <p class="connect-card-desc">You don't have to carry it alone. Our prayer team reads and prays over every request submitted.</p>
+          <span class="connect-card-link">Submit a request →</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT / WHO WE ARE ─────────────────────── -->
+  <section class="about-strip" id="about">
+    <div class="section-inner">
+      <div class="about-inner">
+
+        <div class="about-left reveal">
+          <h2 class="about-title">
+            <strong>Friends Church</strong>
+            A church built for<br><em>real people</em><br>in real life.
+          </h2>
+          <p class="about-body">
+            We're not a production. We're a community — messy, caring, and genuinely trying to figure this out together. Friends Church Tustin meets every Sunday at Columbus Tustin Middle School, and we'd love for you to be part of it.
+          </p>
+          <div class="about-stats">
+            <div class="stat-item">
+              <div class="stat-number">10<span>AM</span></div>
+              <div class="stat-label">Every Sunday</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">~70<span>min</span></div>
+              <div class="stat-label">Service Length</div>
+            </div>
+          </div>
+          <a href="#connect" class="btn-primary">Plan Your Visit <span class="btn-arrow">→</span></a>
+        </div>
+
+        <div class="about-right reveal reveal-delay-2">
+          <div class="about-quote-block">
+            <blockquote class="about-quote">
+              "We're here to be good neighbors, good friends, and good news — in that order."
+            </blockquote>
+            <div class="about-quote-attr">Friends Church — Tustin Campus</div>
+          </div>
+
+          <div class="kids-callout">
+            <div class="kids-icon">✦</div>
+            <div>
+              <div class="kids-title">Kids Ministry — Birth through 5th Grade</div>
+              <div class="kids-desc">Safe, engaging, and age-appropriate environments for every child so parents can be fully present in the service.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRAYER CTA ──────────────────────────────── -->
+  <section class="prayer" id="prayer">
+    <div class="section-inner">
+      <div class="prayer-inner reveal">
+        <div class="prayer-label">We're Here for You</div>
+        <h2 class="prayer-title">Need someone<br>to <em>pray with you?</em></h2>
+        <p class="prayer-body">Our prayer team is real people who care. Send us a request and we'll take a moment to pray over it — personally, not automatically.</p>
+        <a href="#" class="btn-primary" style="margin: 0 auto; display: inline-flex;">Submit a Prayer Request <span class="btn-arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ──────────────────────────────────── -->
+  <footer>
+    <div class="section-inner">
+      <div class="footer-top">
+
+        <div class="footer-brand">
+          <div class="footer-logo"><span></span> Friends Church</div>
+          <p class="footer-tagline">A multisite church in Southern California, gathered around simple faith and real community.</p>
+          <div class="footer-service-info">
+            <div class="footer-service-time">Sundays at 10 AM — Tustin Campus</div>
+            <div class="footer-service-detail">Columbus Tustin Middle School · 17952 Beneta Way</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Explore</div>
+          <ul class="footer-links">
+            <li><a href="#">About Friends</a></li>
+            <li><a href="#">Life Groups</a></li>
+            <li><a href="#">Serve</a></li>
+            <li><a href="#">Give</a></li>
+            <li><a href="#">Events</a></li>
+            <li><a href="#">Message Archive</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Campuses</div>
+          <ul class="footer-campuses">
+            <li class="campus-active">Tustin</li>
+            <li>Yorba Linda</li>
+            <li>Placentia</li>
+            <li>Brea</li>
+            <li>Online</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <ul class="footer-links">
+            <li><a href="#">Central Office</a></li>
+            <li><a href="mailto:info@friends.church">info@friends.church</a></li>
+            <li><a href="#">5091 Mountain View Ave.</a></li>
+            <li><a href="#">Yorba Linda, CA 92886</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 Friends Church. All rights reserved.</div>
+        <div class="footer-social">
+          <!-- Instagram -->
+          <a href="#" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+          <!-- Facebook -->
+          <a href="#" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+          <!-- YouTube -->
+          <a href="#" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/>
+              <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── SCRIPTS ─────────────────────────────────── -->
+  <script>
+    // Nav scroll behavior
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
